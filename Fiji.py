@@ -2,20 +2,7 @@
 Fiji.py
 =============
 Automated ND2 → individual TIF converter for co-culture experiments.
-
-Replaces the manual Fiji workflow (SOP steps 1–2):
-  - Bio-Formats Importer  (step 1)
-  - Stack_Separator macro (step 2)
-
-Extracts Hoechst (C=0) and Mitotracker (C=1) channels.
-
-Output naming matches SOP convention:
-  CellLine_Well_Cond1_Cond2_Channel_C=x_FoVy_tZZ.tif
-
-Usage
------
-1. Fill in PLATING_PLAN and OUTPUT_DIR below.
-2. Run:  python3.9 Fiji.py
+to use update specific experiment settings under 'USER CONFIGURATION'
 
 Requirements
 ------------
@@ -30,16 +17,16 @@ from typing import Optional
 
 # ── USER CONFIGURATION ────────────────────────────────────────────────────────
 
-# Folder containing the ND2 files for this experiment
+# allocate folder containing recorded ND2 files
 ND2_DIR = Path("/Volumes/AnniLab3/260602_Coculture_Vasu_Juana/260602_nd2")
 
-# Where to save the individual TIF files (create it if it doesn't exist)
+# allocate Where to save the individual TIF files (create folder if it doesn't exist)
 OUTPUT_DIR = Path("/Volumes/AnniLab3/260602_Coculture_Vasu_Juana/260602_tif")
 
-# Cell line name used as prefix in filenames
+# Cancer cell line name (will be used as prefix in filenames)
 CELL_LINE = "PANC1"
 
-# Which wells to process
+# Wells to process from 96-Well plate
 WELLS_TO_PROCESS = [
     
     "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11",
@@ -47,13 +34,10 @@ WELLS_TO_PROCESS = [
 ]
 
 # ── PLATING PLAN ─────────────────────────────────────────────────────────────
-# Maps well → (Condition1, Condition2)
-#
-# Columns 2–11 conditions
-#
-# Convention: Cond1 = PMN status (Naive or PMN), Cond2 = inhibitor
+
+# update plating plan according to convention: Condition1 (e.g. -/+ neutrophils), Condition2 (e.g. -/+ drug)
+
 PLATING_PLAN = {
-    # Row A-B – 10k A549, 100k PMN
     "F02": ("PMN",    "Naive"),
     "F03": ("PMN",    "ABAH"),
     "F04": ("PMN",    "Apo"),
@@ -78,8 +62,7 @@ PLATING_PLAN = {
    
 }
 
-# Channel index 
-# Hoechst (C=0),  Mitotracker (C=1)
+# Channel index (change according to staining)
 CHANNELS_TO_SAVE = {
     0: ("Hoechst", "C=0"),
     1: ("Mitotracker", "C=1"),

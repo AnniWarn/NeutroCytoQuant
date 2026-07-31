@@ -83,7 +83,7 @@ Step 3: Calculate tumour cell killing
 
     Standard analysis
 
-      Run: analyze_killing.py
+      Run: %Killing.py
 
     This script:
 
@@ -91,12 +91,7 @@ Step 3: Calculate tumour cell killing
 	•	Uses the first two time points for each FoV as baseline
 	•	Calculates percentage killing (% Killing)
 	•	Generates an Excel workbook containing separate sheets for results for each well
-
-  Analysis with anomaly detection
-
-    Run: analyze_killing_including_anomalyflag.py
-
-  In addition to calculating % killing, this script performs automated quality control and flags potentially problematic fields of view.
+	•	Performs automated quality control and flags potentially problematic fields of view.
 
   Flagging criteria include:
 
